@@ -2,7 +2,7 @@
 
 A full-stack web application built for the **IIIT Kota — Work2Hire Full Stack Technical Assessment**. It accepts an uploaded PDF resume, extracts structured profile data on the backend without requiring any manual data entry, and automatically renders a clean, responsive portfolio website.
 
-**Repository:** [https://github.com/priyanshu160923/Work2hireAssi-](https://github.com/priyanshu160923/Work2hireAssi-)
+**Repository:** [https://github.com/priyanshu160923/Work2hireAssessment](https://github.com/priyanshu160923/Work2hireAssessment)
 
 ---
 
@@ -27,7 +27,7 @@ A full-stack web application built for the **IIIT Kota — Work2Hire Full Stack 
 ## Project Structure
 
 ```text
-Work2hireAssi-/
+Work2hireAssessment/
 ├── .env.example
 ├── .gitignore
 ├── package.json
@@ -86,8 +86,8 @@ Work2hireAssi-/
 ### 2. Clone & Install Dependencies
 
 ```bash
-git clone https://github.com/priyanshu160923/Work2hireAssi-.git
-cd Work2hireAssi-
+git clone https://github.com/priyanshu160923/Work2hireAssessment.git
+cd Work2hireAssessment
 npm run install:all
 ```
 
