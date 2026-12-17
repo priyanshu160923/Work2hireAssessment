@@ -23,7 +23,7 @@ function hasMeaningfulProfileContent(profile) {
  * otherwise deterministic heuristic parser with automatic fallback), and sanitization.
  */
 export async function processResumePdf(buffer) {
-  const { text, pageCount } = await extractTextFromPdf(buffer);
+  const { text, pageCount, annotationLinks } = await extractTextFromPdf(buffer);
 
   let rawProfile;
   let parserUsed = 'heuristic';
@@ -31,16 +31,16 @@ export async function processResumePdf(buffer) {
 
   if (env.geminiApiKey) {
     try {
-      rawProfile = await parseWithGemini(text);
+      rawProfile = await parseWithGemini(text, annotationLinks);
       parserUsed = 'gemini';
     } catch (error) {
       fallbackReason = error?.message || 'LLM extraction failed';
       console.warn(`[resumeService] Falling back to heuristic parser: ${fallbackReason}`);
-      rawProfile = parseWithHeuristics(text);
+      rawProfile = parseWithHeuristics(text, annotationLinks);
       parserUsed = 'heuristic';
     }
   } else {
-    rawProfile = parseWithHeuristics(text);
+    rawProfile = parseWithHeuristics(text, annotationLinks);
   }
 
   const profile = sanitizePortfolioData(rawProfile);

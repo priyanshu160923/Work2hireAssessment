@@ -160,6 +160,7 @@ export function sanitizePortfolioData(raw) {
     profile.projects = raw.projects
       .map((proj) => ({
         name: cleanString(proj?.name),
+        duration: cleanString(proj?.duration),
         description: cleanString(proj?.description),
         techStack: cleanStringArray(proj?.techStack),
         liveUrl: normalizeUrl(proj?.liveUrl),

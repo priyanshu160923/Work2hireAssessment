@@ -15,9 +15,16 @@ export default function ProjectsSection({ projects }) {
           >
             <div>
               <div className="flex items-start justify-between gap-3">
-                <h3 className="text-lg font-semibold text-slate-900">
-                  {project.name || 'Project'}
-                </h3>
+                <div>
+                  <h3 className="text-lg font-semibold text-slate-900">
+                    {project.name || 'Project'}
+                  </h3>
+                  {project.duration && (
+                    <span className="inline-block mt-1 text-xs font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                      {project.duration}
+                    </span>
+                  )}
+                </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {project.repoUrl && (
                     <a

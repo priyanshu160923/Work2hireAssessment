@@ -84,6 +84,45 @@ Python, FastAPI, Docker
     assert.deepEqual(parsed.achievements, []);
     assert.deepEqual(parsed.skills.all, ['Python', 'FastAPI', 'Docker']);
   });
+
+  it('merges wrapped bullet lines and splits bulleted project headers without creating fragment cards', () => {
+    const wrappedResume = `
+Priyanshu Test
+Full Stack Developer
+priyanshu@example.com
+
+Projects
+BlogApplication April 2025
+Self-Guided Link
+• Built real-time collaboration editor backed by Node.js and
+Express, containing room chat synchronization.
+• Integrated user authentication using JWT tokens and session
+manage-
+ment.
+• Chat Application September 2025
+Self-Guided Link
+• Developed responsive UI with HTML5 structure, CSS Flexbox/Grid
+layouts, and vanilla JavaScript for dynamic message
+rendering.
+• Implemented WebSocket connections using Socket.io for
+bidirectional real-time messaging and user presence indicators.
+`;
+
+    const parsed = sanitizePortfolioData(parseWithHeuristics(wrappedResume));
+
+    assert.equal(parsed.projects.length, 2);
+    assert.equal(parsed.projects[0].name, 'BlogApplication');
+    assert.equal(parsed.projects[0].duration, 'April 2025');
+    assert.equal(parsed.projects[0].description, 'Self-Guided');
+    assert.equal(parsed.projects[0].highlights.length, 2);
+    assert.match(parsed.projects[0].highlights[0], /Node\.js and Express, containing room chat synchronization\.$/);
+    assert.match(parsed.projects[0].highlights[1], /session management\.$/);
+
+    assert.equal(parsed.projects[1].name, 'Chat Application');
+    assert.equal(parsed.projects[1].duration, 'September 2025');
+    assert.equal(parsed.projects[1].highlights.length, 2);
+    assert.match(parsed.projects[1].highlights[0], /dynamic message rendering\.$/);
+  });
 });
 
 describe('Resume API Endpoints', () => {

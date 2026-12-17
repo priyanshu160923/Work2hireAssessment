@@ -108,7 +108,7 @@ Available variables in `.env`:
 | `CLIENT_ORIGIN` | `http://localhost:5173` | Allowed frontend origin for CORS |
 | `MAX_FILE_SIZE_MB` | `5` | Maximum upload size in megabytes |
 | `GEMINI_API_KEY` | *(empty)* | Optional Google Gemini API key for AI-assisted structured extraction |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini model used when `GEMINI_API_KEY` is set |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Gemini model used when `GEMINI_API_KEY` is set |
 
 **Zero-Config Mode:** If `GEMINI_API_KEY` is left blank, the application automatically runs using the built-in deterministic heuristic parser (`heuristicParser.js`). No external API key is required to run or evaluate the project.
 
