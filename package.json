@@ -1,0 +1,19 @@
+{
+  "name": "work2hire-resume-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Resume-to-Portfolio full-stack web application for the IIIT Kota / Work2Hire Technical Assessment",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently -n API,WEB -c blue,green \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix backend test",
+    "generate:sample": "node samples/generate-sample-pdf.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
